@@ -163,6 +163,131 @@ def _duration(seconds: float) -> str:
     return f"{minutes // 60}h {minutes % 60:02d}m" if minutes >= 60 else f"{minutes}m"
 
 
+def _timeline_page(day: date, base_path: str) -> bytes:
+    """Timeline view showing when each machine was active throughout the day."""
+    return f"""<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity Timeline {day}</title>
+<style>
+ :root {{ color-scheme: light dark; }}
+ body {{ font: 15px/1.5 system-ui, sans-serif; margin: 0 auto; padding: 1.5rem; max-width: 90rem; }}
+ h1 {{ font-size: 1.3rem; margin: 0 0 .25rem; }}
+ nav {{ display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }}
+ a {{ color: inherit; }}
+ .timeline {{ margin-top: 2rem; position: relative; }}
+ .time-axis {{ display: flex; justify-content: space-between; margin-bottom: .5rem; padding: 0 8rem 0 8rem; font-size: .75rem; opacity: .6; font-variant-numeric: tabular-nums; }}
+ .machine-row {{ display: flex; align-items: center; height: 2.5rem; margin-bottom: .25rem; position: relative; }}
+ .machine-label {{ width: 8rem; flex-shrink: 0; font-weight: 500; padding-right: 1rem; text-align: right; }}
+ .machine-track {{ flex: 1; height: 1.5rem; background: color-mix(in srgb, currentColor 5%, transparent); border-radius: .25rem; position: relative; }}
+ .activity-bar {{ position: absolute; height: 100%; border-radius: .25rem; opacity: .7; }}
+ .activity-bar.active {{ background: color-mix(in srgb, currentColor 60%, transparent); }}
+ .activity-bar.idle {{ background: color-mix(in srgb, currentColor 15%, transparent); }}
+ .legend {{ display: flex; gap: 1.5rem; margin-top: 2rem; font-size: .85rem; }}
+ .legend-item {{ display: flex; align-items: center; gap: .5rem; }}
+ .legend-box {{ width: 1.5rem; height: 1rem; border-radius: .25rem; }}
+ .legend-box.active {{ background: color-mix(in srgb, currentColor 60%, transparent); opacity: .7; }}
+ .legend-box.idle {{ background: color-mix(in srgb, currentColor 15%, transparent); opacity: .7; }}
+ .empty {{ opacity: .6; padding: 3rem 0; text-align: center; }}
+</style>
+<h1>Activity Timeline</h1>
+<nav>
+ <a href="?date={day - timedelta(days=1)}&view=timeline">&larr;</a>
+ <strong>{day:%a %d %b %Y}</strong>
+ <a href="?date={day + timedelta(days=1)}&view=timeline">&rarr;</a>
+ <span style="flex:1"></span>
+ <a href="?date={day}">Summary</a>
+</nav>
+<div class="timeline">
+ <div class="time-axis" id="time-axis"></div>
+ <div id="machines"></div>
+ <div class="legend">
+  <div class="legend-item"><div class="legend-box active"></div><span>Active</span></div>
+  <div class="legend-item"><div class="legend-box idle"></div><span>Idle</span></div>
+ </div>
+</div>
+<script>
+(async function() {{
+  const res = await fetch(`api/events?date={day}`);
+  const data = await res.json();
+  const events = data.events;
+
+  if (!events.length) {{
+    document.getElementById('machines').innerHTML = '<div class="empty">No events for this day.</div>';
+    return;
+  }}
+
+  // Generate time axis (0-24 hours)
+  const timeAxis = document.getElementById('time-axis');
+  for (let h = 0; h <= 24; h += 3) {{
+    const label = document.createElement('span');
+    label.textContent = h === 24 ? '0:00' : `${{h}}:00`;
+    timeAxis.appendChild(label);
+  }}
+
+  // Group events by machine
+  const byMachine = {{}};
+  events.forEach(e => {{
+    if (!byMachine[e.machine_id]) byMachine[e.machine_id] = [];
+    byMachine[e.machine_id].push(e);
+  }});
+
+  // For each machine, create activity segments
+  const machinesDiv = document.getElementById('machines');
+  Object.keys(byMachine).sort().forEach(machineId => {{
+    const row = document.createElement('div');
+    row.className = 'machine-row';
+
+    const label = document.createElement('div');
+    label.className = 'machine-label';
+    label.textContent = machineId;
+    row.appendChild(label);
+
+    const track = document.createElement('div');
+    track.className = 'machine-track';
+
+    // Convert events to segments with duration
+    const samples = byMachine[machineId];
+    const gaps = samples.slice(0, -1).map((s, i) => {{
+      const current = new Date(s.at);
+      const next = new Date(samples[i + 1].at);
+      return (next - current) / 1000;
+    }});
+
+    // Calculate cap (same logic as _summarise) - use a COPY for median, don't mutate gaps
+    const sortedGaps = [...gaps].sort((a,b) => a-b);
+    const median = sortedGaps.length ? sortedGaps[Math.floor(sortedGaps.length/2)] : 60;
+    const cap = Math.min(900, Math.max(60, 3 * median));
+
+    samples.forEach((sample, i) => {{
+      const at = new Date(sample.at);
+      const gap = i < gaps.length ? gaps[i] : 0;
+      const duration = Math.min(gap, cap);
+
+      if (duration === 0) return;
+
+      // Calculate position and width as percentage of day
+      const dayStart = new Date(at);
+      dayStart.setHours(0, 0, 0, 0);
+      const startOffset = (at - dayStart) / 1000; // seconds from midnight
+      const startPercent = (startOffset / 86400) * 100;
+      const widthPercent = (duration / 86400) * 100;
+
+      const bar = document.createElement('div');
+      bar.className = `activity-bar ${{sample.activity_state}}`;
+      bar.style.left = `${{startPercent}}%`;
+      bar.style.width = `${{widthPercent}}%`;
+      bar.title = `${{at.toLocaleTimeString()}} - ${{sample.app}} (${{sample.activity_state}})`;
+      track.appendChild(bar);
+    }});
+
+    row.appendChild(track);
+    machinesDiv.appendChild(row);
+  }});
+}})();
+</script>
+""".encode()
+
+
 def _page(day: date, machine: str | None, summary: dict, recent: list[dict]) -> bytes:
     longest = max((seconds for _, seconds in summary["apps"]), default=0.0) or 1.0
     keep = {"machine": machine} if machine else {}
@@ -217,7 +342,9 @@ def _page(day: date, machine: str | None, summary: dict, recent: list[dict]) -> 
  <a href="{link(date=day - timedelta(days=1))}">&larr;</a>
  <strong>{day:%a %d %b %Y}</strong>
  <a href="{link(date=day + timedelta(days=1))}">&rarr;</a>
- <span style="flex:1"></span>{tabs}
+ <span style="flex:1"></span>
+ <a href="?date={day}&view=timeline">Timeline</a>
+ {tabs}
 </nav>
 <p class="lede">
  {_duration(summary["states"].get("active", 0.0))} active
@@ -247,6 +374,7 @@ class ReadHandler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         query = parse_qs(url.query)
         machine = (query.get("machine") or [None])[0]
+        view = (query.get("view") or [None])[0]
         try:
             day = date.fromisoformat(query["date"][0]) if "date" in query else None
         except (ValueError, IndexError):
@@ -266,6 +394,12 @@ class ReadHandler(BaseHTTPRequestHandler):
                 {"date": day.isoformat(), "events": [{**e, "at": e["at"].isoformat()} for e in events]}
             ).encode()
             self._send(200, body, "application/json")
+            return
+
+        if view == "timeline":
+            # Timeline needs all machines, not filtered by the machine param
+            all_events = _read_day(day, None)
+            self._send(200, _timeline_page(day, url.path), "text/html; charset=utf-8")
             return
 
         # The machine tabs have to list every machine seen that day, so the
