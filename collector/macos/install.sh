@@ -34,6 +34,9 @@ ACTIVITY_MACHINE_ID=personal-mac
 #ACTIVITY_INGEST_URL=http://homeassistant.local:8788/api/ingest
 #ACTIVITY_WRITE_TOKEN=
 #ACTIVITY_INTERVAL_SECONDS=30
+# Optional extra import paths (colon-separated), appended to PYTHONPATH.
+# Point this at an optional self-update helper to enable re-exec-on-update.
+#ACTIVITY_EXTRA_PYTHONPATH=
 ENV
   chmod 600 "$config/env"
   echo "wrote $config/env, edit it before the collector uploads anything"
@@ -45,7 +48,7 @@ cat > "$wrapper" <<WRAPPER
 set -eu
 . "$config/env"
 export \$(sed -n 's/^\\([A-Z_][A-Z_0-9]*\\)=.*/\\1/p' "$config/env")
-export PYTHONPATH="$collector/src"
+export PYTHONPATH="$collector/src\${ACTIVITY_EXTRA_PYTHONPATH:+:\$ACTIVITY_EXTRA_PYTHONPATH}"
 exec "$python" -m activity_collector
 WRAPPER
 chmod 700 "$wrapper"

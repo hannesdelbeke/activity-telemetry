@@ -18,6 +18,13 @@ from .adapters import IDLE_AFTER_SECONDS, create_adapter, sleep_interval
 from .buffer import InactivityBuffer
 from .spool import Spool
 
+try:
+    # Optional self-update helper: re-exec when this checkout's HEAD moves
+    # under us. Absent by default, so the collector runs fine without it.
+    import freshness
+except ImportError:
+    freshness = None
+
 
 def _event(machine_id: str, app: str, state: str, occurred_at: str | None = None) -> dict:
     if occurred_at is None:
@@ -172,6 +179,12 @@ def main() -> None:
     except (ValueError, AttributeError):
         pass
 
+    # Read-only reloader: never fetches (a separate periodic job is the sole
+    # fetcher on the device). We only note our own checkout's HEAD and re-exec
+    # if it moves underneath us, so an ff-only update rolls out without a manual
+    # daemon restart. The interval loop below already ticks at ~30s.
+    started_head = freshness.head(__file__) if freshness else None
+
     while True:
         # A daemon that dies on a transient fault collects nothing until someone
         # notices, which is the failure the local spool exists to prevent. Every
@@ -198,6 +211,14 @@ def main() -> None:
                 logging.warning("ingest failed, %s events still spooled: %s", len(spool.pending()), error)
             except Exception:
                 logging.exception("ingest failed unexpectedly, events still spooled")
+
+        if freshness and started_head and freshness.head(__file__) not in (None, started_head):
+            # Flush the in-memory buffer before we replace the process:
+            # execve does not run atexit handlers, so _shutdown_flush would
+            # otherwise be skipped and buffered samples lost.
+            _shutdown_flush()
+            freshness.reexec_if_moved(started_head, __file__,
+                                      marker="ACTIVITY_COLLECTOR_RELOADED")
 
         sleep_interval(interval)
 
