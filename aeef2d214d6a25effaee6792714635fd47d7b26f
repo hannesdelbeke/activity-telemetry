@@ -1,0 +1,19 @@
+collector/macos/install.sh
+  s_95e956bdbd3dea::t_e599fb8a4e34a0 60-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aeef2d214d6a25effaee6792714635fd47d7b26f",
+  "prompts": {},
+  "sessions": {
+    "s_95e956bdbd3dea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-aeef2d21",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
