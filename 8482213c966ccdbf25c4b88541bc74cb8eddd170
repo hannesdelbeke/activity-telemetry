@@ -1,0 +1,21 @@
+haos-addon/README.md
+  s_01df534387ef06::t_f18d336ddd1123 3,11-23,40-50
+repository.yaml
+  s_01df534387ef06::t_f18d336ddd1123 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8482213c966ccdbf25c4b88541bc74cb8eddd170",
+  "prompts": {},
+  "sessions": {
+    "s_01df534387ef06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-8482213c",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
