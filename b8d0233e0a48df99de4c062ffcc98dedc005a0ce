@@ -1,0 +1,29 @@
+collector/README.md
+  s_34df3a9b258642::t_05da925ca9483a 46-51
+haos-addon/Dockerfile
+  s_34df3a9b258642::t_05da925ca9483a 4
+haos-addon/README.md
+  s_34df3a9b258642::t_05da925ca9483a 24-47
+haos-addon/config.yaml
+  s_34df3a9b258642::t_05da925ca9483a 2,15-21
+haos-addon/src/activity_sink.py
+  s_34df3a9b258642::t_05da925ca9483a 6,11-12,15,18,22,84-284,286,367,372-379
+haos-addon/tests/test_activity_sink.py
+  s_34df3a9b258642::t_05da925ca9483a 112-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b8d0233e0a48df99de4c062ffcc98dedc005a0ce",
+  "prompts": {},
+  "sessions": {
+    "s_34df3a9b258642": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-b8d0233e",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
