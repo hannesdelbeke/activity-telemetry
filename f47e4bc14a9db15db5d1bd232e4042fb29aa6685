@@ -1,0 +1,21 @@
+collector/src/activity_collector/adapters.py
+  s_3da2e5548a2e3b::t_7295453445d47b 34-38,58-101
+collector/tests/test_adapters.py
+  s_3da2e5548a2e3b::t_7295453445d47b 409-465
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f47e4bc14a9db15db5d1bd232e4042fb29aa6685",
+  "prompts": {},
+  "sessions": {
+    "s_3da2e5548a2e3b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-f47e4bc1",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
