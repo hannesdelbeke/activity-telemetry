@@ -1,0 +1,19 @@
+collector/linux/README.md
+  s_8906a94a4287ec::t_fa51b625fcce21 11-13,32-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f357b156453f84d483b598fb647f768486341f5",
+  "prompts": {},
+  "sessions": {
+    "s_8906a94a4287ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-1f357b15",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
