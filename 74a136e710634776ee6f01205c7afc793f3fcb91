@@ -1,0 +1,19 @@
+collector/tests/test_adapters.py
+  s_024527d69d8273::t_e30e56db865a73 37-41,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74a136e710634776ee6f01205c7afc793f3fcb91",
+  "prompts": {},
+  "sessions": {
+    "s_024527d69d8273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-74a136e7",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
