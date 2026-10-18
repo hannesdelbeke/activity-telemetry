@@ -1,0 +1,23 @@
+README.md
+  s_30a1cf6ac5501d::t_f842de3a2dc37c 7-9
+collector/README.md
+  s_30a1cf6ac5501d::t_f842de3a2dc37c 11,17,35,50-61
+collector/src/activity_collector/adapters.py
+  s_30a1cf6ac5501d::t_f842de3a2dc37c 6,12-14,64-112,119-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c6cb716c6f81211e8dc5a8dbdb2c0d946e31694f",
+  "prompts": {},
+  "sessions": {
+    "s_30a1cf6ac5501d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-c6cb716c",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
