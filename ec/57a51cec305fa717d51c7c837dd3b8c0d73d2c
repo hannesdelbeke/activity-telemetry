@@ -1,0 +1,19 @@
+collector/windows/install.ps1
+  s_ff65f63fb99ddc::t_a004aad7379078 29-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec57a51cec305fa717d51c7c837dd3b8c0d73d2c",
+  "prompts": {},
+  "sessions": {
+    "s_ff65f63fb99ddc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "606e5229-7a8d-4706-9537-cb95db637929",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hannes Delbeke <3758308+hannesdelbeke@users.noreply.github.com>"
+    }
+  }
+}
