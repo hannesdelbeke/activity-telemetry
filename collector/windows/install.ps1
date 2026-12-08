@@ -26,8 +26,11 @@ if ($python -like '*\WindowsApps\*') {
     $python = Join-Path $real[0].FullName 'pythonw.exe'
 }
 
-$version = & $python -c 'import sys; print(sys.version_info >= (3, 11))'
-if ($version.Trim() -ne 'True') { throw "need python 3.11 or newer, found $(& $python -V)" }
+# pythonw has no stdout, so the version check runs on the console python beside it.
+$console = Join-Path (Split-Path -Parent $python) 'python.exe'
+if (-not (Test-Path $console)) { $console = $python }
+$version = & $console -c 'import sys; print(sys.version_info >= (3, 11))'
+if ($version.Trim() -ne 'True') { throw "need python 3.11 or newer, found $(& $console -V)" }
 
 # pythonw, or a console window opens at every logon.
 [Environment]::SetEnvironmentVariable('ACTIVITY_MACHINE_ID', $MachineId, 'User')
