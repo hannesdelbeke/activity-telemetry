@@ -19,7 +19,11 @@ from urllib.parse import parse_qs, quote, urlparse
 
 MAX_BODY = 256 * 1024
 MAX_EVENTS = 100
-MAX_READ_EVENTS = 5000
+# One machine sampling every 30s writes ~2,900 events a day, so the read cap must
+# cover several machines over the query window or a day gets silently cut short.
+MAX_READ_EVENTS = 200_000
+# Widest UTC offset a client can carry, the slack the coarse string filter needs.
+OFFSET_SLACK = timedelta(hours=14)
 DB_PATH = Path(os.environ.get("ACTIVITY_DB", "/data/activity.db"))
 
 
@@ -91,9 +95,11 @@ def _read_day(day: date, machine: str | None) -> list[dict]:
     zone = _local_zone()
     start = datetime.combine(day, datetime.min.time(), zone)
     end = start + timedelta(days=1)
-    # occurred_at is ISO text, so the SQL bound is a coarse string filter with a
-    # day of slack on each side; clients in other offsets are then dropped below
-    # by the real comparison on parsed datetimes.
+    # occurred_at is ISO text, so the SQL bound is a coarse string filter with
+    # OFFSET_SLACK on each side; clients in other offsets are then dropped below
+    # by the real comparison on parsed datetimes. A full day of slack each side
+    # used to fill the old 5000-row cap with the previous day, which silently
+    # cut the requested day short once two machines reported.
     with _database() as db:
         db.row_factory = sqlite3.Row
         rows = db.execute(
@@ -101,10 +107,12 @@ def _read_day(day: date, machine: str | None) -> list[dict]:
             "WHERE occurred_at >= ? AND occurred_at < ? "
             + ("AND machine_id = ? " if machine else "")
             + "ORDER BY occurred_at LIMIT ?",
-            ((start - timedelta(days=1)).isoformat(), (end + timedelta(days=1)).isoformat())
+            ((start - OFFSET_SLACK).isoformat(), (end + OFFSET_SLACK).isoformat())
             + ((machine,) if machine else ())
             + (MAX_READ_EVENTS,),
         ).fetchall()
+    if len(rows) >= MAX_READ_EVENTS:
+        logging.error("read of %s hit MAX_READ_EVENTS=%d, the day is truncated", day, MAX_READ_EVENTS)
 
     events = []
     for row in rows:

@@ -406,3 +406,31 @@ def test_the_json_endpoint_returns_the_days_events(panel, server) -> None:
     assert status == 200
     payload = json.loads(body)
     assert [item["app"] for item in payload["events"]] == ["example"]
+
+
+def test_read_day_is_not_truncated_by_neighbouring_days(tmp_path, monkeypatch):
+    """Three machines sampling every 30s over three days must return the whole middle day.
+
+    The read used to take a full day of slack on each side under a 5000-row cap,
+    which filled with the previous day and silently cut the requested day short.
+    """
+    import sqlite3
+    from datetime import date, datetime, timedelta, timezone
+
+    monkeypatch.setattr(activity_sink, "DB_PATH", tmp_path / "activity.db")
+    monkeypatch.setattr(activity_sink, "_local_zone", lambda: timezone.utc)
+    with activity_sink._database():
+        pass
+    db = sqlite3.connect(tmp_path / "activity.db")
+    cols = [r[1] for r in db.execute("pragma table_info(events)")]
+    start = datetime(2026, 12, 2, tzinfo=timezone.utc)
+    for machine in ("a", "b", "c"):
+        for i in range(3 * 2880):
+            at = (start + timedelta(seconds=30 * i)).isoformat()
+            row = {c: at for c in cols}
+            row.update(event_id=f"{machine}{i}", occurred_at=at, machine_id=machine,
+                       payload_json=json.dumps({"data": {"app": "x", "activity_state": "active"}}))
+            db.execute(f"insert into events ({','.join(cols)}) values ({','.join('?' * len(cols))})",
+                       [row[c] for c in cols])
+    db.commit()
+    assert len(activity_sink._read_day(date(2026, 12, 3), None)) == 3 * 2880
