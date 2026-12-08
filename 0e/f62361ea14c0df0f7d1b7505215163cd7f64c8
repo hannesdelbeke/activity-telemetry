@@ -1,0 +1,23 @@
+haos-addon/config.yaml
+  s_ff65f63fb99ddc::t_3de02b53e6c9d7 2
+haos-addon/src/activity_sink.py
+  s_ff65f63fb99ddc::t_0a3273d7c7f0cc 22-26,98-102,110,114-115
+haos-addon/tests/test_activity_sink.py
+  s_ff65f63fb99ddc::t_59eaf0b88ea151 409-436
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0ef62361ea14c0df0f7d1b7505215163cd7f64c8",
+  "prompts": {},
+  "sessions": {
+    "s_ff65f63fb99ddc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "606e5229-7a8d-4706-9537-cb95db637929",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hannes Delbeke <3758308+hannesdelbeke@users.noreply.github.com>"
+    }
+  }
+}
