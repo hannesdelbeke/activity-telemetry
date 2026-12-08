@@ -1,0 +1,19 @@
+collector/linux/gnome-extension/metadata.json
+  s_d3c32c39b95a10::t_ed9c2121b4725a 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "df8bbf6f9baf6a8308b95ea20e30ff84bde596c3",
+  "prompts": {},
+  "sessions": {
+    "s_d3c32c39b95a10": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "backfill:commit-df8bbf6f",
+        "model": "unknown"
+      },
+      "human_author": "Hannes Delbeke <3758308+hannesdelbeke@users.noreply.github.com>"
+    }
+  }
+}

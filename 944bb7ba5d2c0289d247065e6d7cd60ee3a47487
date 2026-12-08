@@ -1,0 +1,23 @@
+collector/README.md
+  s_114d3d031a30aa::t_ce909fe7a848e2 75-78
+collector/src/activity_collector/adapters.py
+  s_114d3d031a30aa::t_ce909fe7a848e2 34,49-72
+docs/gnome-focused-app-integration.md
+  s_114d3d031a30aa::t_ce909fe7a848e2 1-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "944bb7ba5d2c0289d247065e6d7cd60ee3a47487",
+  "prompts": {},
+  "sessions": {
+    "s_114d3d031a30aa": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "backfill:commit-944bb7ba",
+        "model": "unknown"
+      },
+      "human_author": "Hannes Delbeke <3758308+hannesdelbeke@users.noreply.github.com>"
+    }
+  }
+}

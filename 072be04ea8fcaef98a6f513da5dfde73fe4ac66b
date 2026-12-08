@@ -1,0 +1,27 @@
+collector/README.md
+  s_679f9d85f3c981::t_9729037d4fb9d0 38,51-66
+collector/linux/install.sh
+  s_679f9d85f3c981::t_9729037d4fb9d0 29
+collector/macos/install.sh
+  s_679f9d85f3c981::t_9729037d4fb9d0 33
+collector/src/activity_collector/__main__.py
+  s_679f9d85f3c981::t_9729037d4fb9d0 46-81,84-96,149,151,153-154,162,164,191,193-195
+collector/tests/test_ingest_fallback.py
+  s_679f9d85f3c981::t_9729037d4fb9d0 1-187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "072be04ea8fcaef98a6f513da5dfde73fe4ac66b",
+  "prompts": {},
+  "sessions": {
+    "s_679f9d85f3c981": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-072be04e",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}

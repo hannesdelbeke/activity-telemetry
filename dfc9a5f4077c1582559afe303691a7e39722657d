@@ -1,0 +1,31 @@
+collector/README.md
+  s_70244d9479f5ab::t_8ae9a8de04dbf8 77-89
+collector/linux/gnome-extension/README.md
+  s_70244d9479f5ab::t_8ae9a8de04dbf8 1-37
+collector/linux/gnome-extension/extension.js
+  s_70244d9479f5ab::t_8ae9a8de04dbf8 1-88
+collector/linux/gnome-extension/metadata.json
+  s_70244d9479f5ab::t_8ae9a8de04dbf8 1-6
+collector/linux/install-gnome-extension.sh
+  s_70244d9479f5ab::t_8ae9a8de04dbf8 1-25
+collector/src/activity_collector/adapters.py
+  s_70244d9479f5ab::t_8ae9a8de04dbf8 34-50,53-82,109-115,162-191
+collector/tests/test_adapters.py
+  s_70244d9479f5ab::t_8ae9a8de04dbf8 272-408
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dfc9a5f4077c1582559afe303691a7e39722657d",
+  "prompts": {},
+  "sessions": {
+    "s_70244d9479f5ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-dfc9a5f4",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}

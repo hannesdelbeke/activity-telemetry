@@ -1,0 +1,19 @@
+collector/src/activity_collector/__main__.py
+  s_c58e54cc410e6f::t_5671bc8a9c8fde 33-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c2aedb4ad5370a14f25d5d04c892b0beece074d",
+  "prompts": {},
+  "sessions": {
+    "s_c58e54cc410e6f": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "backfill:commit-8c2aedb4",
+        "model": "unknown"
+      },
+      "human_author": "Hannes Delbeke <3758308+hannesdelbeke@users.noreply.github.com>"
+    }
+  }
+}

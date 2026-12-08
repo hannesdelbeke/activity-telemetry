@@ -1,0 +1,21 @@
+collector/README.md
+  s_16ae66de213d48::t_8c312c91e2da1a 50-64
+collector/systemd/activity-collector.service
+  s_16ae66de213d48::t_8c312c91e2da1a 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69ff4c9b98756ed9df5125051fe1ab74c89b55e1",
+  "prompts": {},
+  "sessions": {
+    "s_16ae66de213d48": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "backfill:commit-69ff4c9b",
+        "model": "unknown"
+      },
+      "human_author": "Hannes Delbeke <3758308+hannesdelbeke@users.noreply.github.com>"
+    }
+  }
+}

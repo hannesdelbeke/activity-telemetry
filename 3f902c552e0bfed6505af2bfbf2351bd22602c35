@@ -1,0 +1,23 @@
+haos-addon/config.yaml
+  s_9d93bbaeab6b81::t_81a631ba67be96 2
+haos-addon/src/activity_sink.py
+  s_9d93bbaeab6b81::t_81a631ba67be96 18,126-153,161,166-167,186-274,311,322-386,396,405,431-436,447
+haos-addon/tests/test_activity_sink.py
+  s_9d93bbaeab6b81::t_81a631ba67be96 199-294
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3f902c552e0bfed6505af2bfbf2351bd22602c35",
+  "prompts": {},
+  "sessions": {
+    "s_9d93bbaeab6b81": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "backfill:commit-3f902c55",
+        "model": "claude-opus-5"
+      },
+      "human_author": "claude <noreply@anthropic.com>"
+    }
+  }
+}
